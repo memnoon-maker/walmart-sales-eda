@@ -1,0 +1,10 @@
+flowchart TD
+    A[Load train.csv + stores.csv] --> B[Clean: parse dates, flag negative sales as returns]
+    B --> C[Merge store type and size onto weekly sales]
+    C --> D[Aggregate to company-level weekly totals]
+    D --> E1[Q1 Trend and seasonality: weekly line, year overlay]
+    D --> E2[Q2 Holiday effect: holiday vs normal week averages]
+    C --> E3[Q3 Concentration: Pareto of stores and departments]
+    D --> E4[Q4 Forecast: same week last year x YoY growth]
+    E4 --> F[Variance analysis: actual minus forecast, MAPE]
+    E1 & E2 & E3 & F --> G[Findings and FP&A takeaways]

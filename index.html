@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walmart Sales EDA</title>
+<style>
+  :root { --bg:#fcfcfb; --ink:#0b0b0b; --muted:#52514e; --line:#e6e5e0; --accent:#2a78d6; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#1a1a19; --ink:#f0efec; --muted:#c3c2b7; --line:#34332f; --accent:#3987e5; --card:#22221f; } }
+  :root[data-theme="dark"] { --bg:#1a1a19; --ink:#f0efec; --muted:#c3c2b7; --line:#34332f; --accent:#3987e5; --card:#22221f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:48px 16px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 8px; }
+  h2 { font-size:1.25rem; margin:48px 0 8px; padding-top:16px; border-top:1px solid var(--line); }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  .links a { display:inline-block; margin:0 12px 8px 0; padding:8px 14px; border:1px solid var(--line); border-radius:8px; color:var(--accent); text-decoration:none; font-weight:600; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:24px 0; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi b { display:block; font-size:1.6rem; }
+  .kpi span { color:var(--muted); font-size:.9rem; }
+  img { width:100%; height:auto; border-radius:8px; background:#fff; border:1px solid var(--line); margin:12px 0; }
+  p, li { max-width:70ch; }
+  footer { margin-top:56px; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Walmart Weekly Sales: Trend, Holiday Effect and Forecast Variance</h1>
+  <p class="sub">DSCP Final Project, EDA track. 421,570 rows: 45 stores, 81 departments, Feb 2010 to Oct 2012.</p>
+  <div class="links">
+    <a href="notebook.html">Read the full notebook</a>
+    <a href="walmart_sales_eda.ipynb">Download .ipynb</a>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>+41%</b><span>Thanksgiving week vs a normal week</span></div>
+    <div class="kpi"><b>+69%</b><span>Week before Christmas, not flagged as a holiday</span></div>
+    <div class="kpi"><b>29 of 81</b><span>Departments that make 80% of sales</span></div>
+    <div class="kpi"><b>3.2%</b><span>Average weekly forecast miss (MAPE), 2012</span></div>
+  </div>
+
+  <h2>Objective</h2>
+  <p>A finance team planning next year's budget needs four answers from past sales: is the business growing and when does revenue happen, how much do holidays matter, how concentrated is revenue, and how accurate would a simple forecast have been.</p>
+
+  <h2>Method</h2>
+  <img src="flowchart.png" alt="Flowchart: load, clean, merge, aggregate, then four analyses feeding the findings">
+
+  <h2>1. Seasonality, not growth, drives the year</h2>
+  <p>Growth was -0.6% in 2011 and +2.5% in 2012 on matching weeks. The November and December spikes repeat almost exactly each year.</p>
+  <img src="1_weekly_trend.png" alt="Weekly sales line chart with holiday spikes in late November and December">
+  <img src="2_year_overlay.png" alt="Sales by week of year for 2010, 2011 and 2012 overlaid">
+
+  <h2>2. The holiday flag puts Christmas in the wrong week</h2>
+  <p>The flagged Christmas week sells 8% below a normal week. The real peak is the week before, which is not flagged. Any model trusting the flag misplaces the biggest week of the year.</p>
+  <img src="3_holiday_lift.png" alt="Bar chart of sales lift by holiday">
+
+  <h2>3. Departments are concentrated, stores less so</h2>
+  <p>The top 10 departments make 46% of sales; the top 10 stores make 39%.</p>
+  <img src="4_pareto.png" alt="Pareto charts for stores and departments">
+
+  <h2>4. Forecast vs actual: a volume miss and a timing miss</h2>
+  <p>A "same week last year x growth" forecast ran 2.8% below actual for 2012. The steady gap is a stale growth assumption. The big spikes are Easter (8 Apr 2012 vs 24 Apr 2011) and 4 July moving between weeks.</p>
+  <img src="5_forecast_variance.png" alt="Actual vs forecast line chart with weekly variance bars">
+
+  <h2>Takeaways</h2>
+  <ul>
+    <li>Budget from last year's weekly shape; spend the debate on the growth rate.</li>
+    <li>Rebuild the holiday calendar on actual dates before forecasting.</li>
+    <li>Focus variance reviews on the top departments.</li>
+  </ul>
+
+  <footer>Data: Walmart Recruiting, Store Sales Forecasting (Kaggle). Built with Python, pandas and matplotlib.</footer>
+</main>
+</body>
+</html>
