@@ -14,7 +14,15 @@ Answer four budgeting questions from 2.8 years of Walmart weekly sales (45 store
 - Thanksgiving week is +41% vs a normal week. The real Christmas peak (+69%) is the week **before** Christmas, which the data does not flag.
 - 29 of 81 departments make 80% of sales.
 - The naive 2012 forecast was 2.8% under actual (MAPE 3.2%): a stale growth rate plus Easter and 4 July shifting weeks.
+## Writeup
 
+This project uses 2.8 years of Walmart weekly sales (45 stores, 81 departments, from the Kaggle Walmart Recruiting competition) to answer four budgeting questions. I cleaned the data in pandas, flagged negative sales as returns, merged store type and size onto the weekly sales, and aggregated to company-level weekly totals.
+
+Growth is small (-0.6% in 2011, +2.5% in 2012), so seasonality drives the year. Thanksgiving week is 41% above a normal week. The biggest peak is the week before Christmas (+69%), which the dataset's holiday flag does not mark, so the flag understates the holiday effect. Revenue is concentrated: 29 of 81 departments make 80% of sales.
+
+I also tested a simple forecast, same week last year x growth. The 2012 forecast came in 2.8% under actual (MAPE 3.2%). The misses come from a stale growth rate and from Easter and 4 July moving between weeks.
+
+Next step: rebuild the holiday flag to include the pre-Christmas week, align weeks to holiday dates instead of week numbers, and refit the growth rate to see how much of the error each fix removes.
 ## Flowchart
 ```mermaid
 flowchart TD
