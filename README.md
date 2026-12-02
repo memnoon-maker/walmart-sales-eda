@@ -14,6 +14,7 @@ Answer four budgeting questions from 2.8 years of Walmart weekly sales (45 store
 - Thanksgiving week is +41% vs a normal week. The real Christmas peak (+69%) is the week **before** Christmas, which the data does not flag.
 - 29 of 81 departments make 80% of sales.
 - The naive 2012 forecast was 2.8% under actual (MAPE 3.2%): a stale growth rate plus Easter and 4 July shifting weeks.
+
 ## Writeup
 
 This project uses 2.8 years of Walmart weekly sales (45 stores, 81 departments, from the Kaggle Walmart Recruiting competition) to answer four budgeting questions. I cleaned the data in pandas, flagged negative sales as returns, merged store type and size onto the weekly sales, and aggregated to company-level weekly totals.
